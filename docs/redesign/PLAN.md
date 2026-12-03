@@ -63,7 +63,7 @@ export interface AskProvider { ask(q: string, ctx: AskContext, onText: (t: strin
 Ship with `CannedProvider` (the canned answers `A` + `CTX` chips from the prototype; unknown questions get a friendly "I'll answer that properly soon — email me" with the contact link). The `GO: <key>` convention (answer can navigate to a section/project) is part of the contract. Later: a Vercel function `/api/ask` streaming from Claude with `FACTS` as the system prompt — to be discussed (model, cost cap, rate limiting, abuse).
 
 ### 2b. Contact form — needs a backend decision
-Build the form (name, email, what you need, budget optional, message) with validation and a success state. Until a backend is chosen, submit via `mailto:` fallback. Candidates: Vercel function + Resend, or Formspree. Decide with Nando.
+Build the form (name, email, "What do you need?" as a single-choice 2×2 radio grid defaulting to "Not sure yet", message) with validation and a success state. Until a backend is chosen, submit via `mailto:` fallback. Candidates: Vercel function + Resend, or Formspree. Decide with Nando.
 
 ---
 
