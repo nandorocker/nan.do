@@ -110,3 +110,17 @@ git fetch origin && git checkout t3/professional-portfolio-redesign
 bun install && bun run dev
 ```
 Open `docs/redesign/prototype/index.html` next to the dev server and match it. Tick boxes in this file as you finish items.
+
+---
+
+## 5. Notes from the current codebase (read before starting)
+
+- **Keep analytics + consent.** `BaseLayout.astro` loads GA4 (`G-ZW8YK10J0Q`) with consent defaulting to denied, and `public/assets/js/cookie_consent.js` grants it via a banner with ids `#cookie-consent` / `#cookie-accept`. Restyle the banner to the new look (bottom-left, so it never collides with the floating head bottom-right), keep the ids and the script, keep `/cookies`.
+- **Keep SEO.** Canonical URL, OG tags and `/assets/images/nando_rossi_og.jpg` from `BaseLayout.astro`; update title/description to the design-engineer positioning.
+- **Email.** `talk@nan.do` — the old site assembles it in JS (`copy_email.js`) to dodge scrapers; do the same for the mailto fallback.
+- **Real profile links.** GitHub `https://github.com/nandorocker`, LinkedIn `https://www.linkedin.com/in/thenandorossi/`, ADPList `https://adplist.org/mentors/nando-rossi`, Dribbble `https://dribbble.com/thenandorossi`, Threads `https://www.threads.net/@nandorocker`.
+- **Card images.** The prototype's `tf-char.jpg`, `dch-tv.jpg`, `ss-ui.jpg` (in `docs/redesign/prototype/`) are the optimised card crops; copy them to `public/assets/images/work/cards/`. Case-study galleries can reuse what's already in `public/assets/images/work/{testflight,digital-concert-hall,spellstruck}/`.
+- **Case-study facts** to draw from (from the old pages, all confirmed): TestFlight — 2011, at 23 Divide / Burstly, founder Ben Satterfield, Neven Mrgan's propeller-blueprint icon concept, illustrator Vanja Mrgan, TestFlight Guy, designing for developers and testers, crash logs, acquired by Apple. DCH — streaming since 2008, via Ox, tvOS app rebuilt with the Smart TV team and Apple, App of the Year (Japan), platform-agnostic design system, helped build an in-house team. SpellStruck — Artist Arcade + David Bettner (Words With Friends), Disney partnership, Apple Arcade, phone/tablet/TV, touch/keyboard/gamepad, localisation, modular content, topped charts, WWDC + Disney 100th campaign.
+- **Needs Nando's words:** each case study's "How I'd do it today" line. Only TestFlight has an approved one (in the prototype's canned answers). Don't write the others for him without review.
+- **Fonts.** The current site loads Work Sans only; add Instrument Serif and DM Sans (prototype `<head>` has the Google Fonts URL).
+- **Old stuff to remove at the end:** AOS, `bg_scroll.js`, `copy_email.js` (after porting), `mobile_nav.js`, `scroll_to_top.js`, `fslightbox.js`, old `components/*` and `CaseStudyLayout.astro`, once nothing imports them.
