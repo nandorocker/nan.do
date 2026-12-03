@@ -1,0 +1,605 @@
+<title>nan.do Round Two</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's own site, warm and grown up
+   IDEA open studio where the cartoon Nando is your guide: the speech bubble is the ask box, then he follows you down the page
+   PICTURE the cartoon face, live: eyes, swappable facial hair, a talking bubble
+   COLOUR existing brand: lavender hero, cream, lime work, deep lavender lab wall, cherry contact
+   TYPE Work Sans for everything, Instrument Serif only for gallery placards and lab titles
+   LAYOUT hero = headline left, head + bubble right; phone stacks bubble, head, headline */
+@property --p{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+:root{--cream:#fff6ee;--ink:#262628;--lav:#c6c2f2;--lav2:#d9d7f4;--lavd:#45438a;--lime:#d6dc82;--cherry:#d86072;--obs:#1b1b1c;--mute:#5b5a60}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(40px,5.4vw,74px);font-weight:900}
+h2{font-size:clamp(32px,4.2vw,56px);font-weight:800}
+h3{font-size:clamp(24px,2.4vw,34px);font-weight:800}
+p{margin:.6em 0}
+a{color:inherit}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:12px 22px;font:800 16px "Work Sans";text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s;min-height:48px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--cherry)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ask{background:var(--cream);color:var(--ink)}
+.btn.ask svg{width:20px;height:20px;flex:none}
+.face.flip{transform:scaleX(-1)}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head2 .lead{margin:0}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);background:var(--navbg,var(--lav));transition:background .4s,color .4s;flex-wrap:wrap}
+.nav b{font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+.nav nav{display:flex;gap:clamp(18px,2.4vw,34px);font-weight:800;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.01em;flex-wrap:wrap}
+.nav nav a{text-decoration:none;cursor:pointer}
+.nav nav a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+/* face */
+.face{display:block;width:100%;height:auto;overflow:visible}
+.face .pupil{transition:transform .08s linear}
+.hairtag{position:absolute;right:calc(79% + 8px);top:59.5%;font:700 15px "Work Sans";background:var(--ink);color:var(--cream);padding:5px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;white-space:nowrap}
+.hairtag.show{opacity:1;transform:none}
+/* hero */
+.hero{background:var(--lav);padding-top:clamp(28px,4vw,64px);padding-bottom:0;overflow:hidden}
+.hero .wrap{max-width:1440px}
+.hero h1{font-size:clamp(44px,5.2vw + 14px,110px);line-height:.98;letter-spacing:-.035em;margin-right:-6%}
+.hero .lead{max-width:44ch}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;align-items:end}
+.herotext{padding-bottom:clamp(48px,6vw,96px);position:relative;z-index:4}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-bottom:24px;background:transparent;border:2px solid var(--ink);border-radius:999px;padding:6px 14px}
+.status i{width:10px;height:10px;border-radius:50%;background:#2fa866;flex:none;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero .lead{margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;padding-top:200px}
+.herotext{align-self:center;padding-top:24px}
+.stage .facewrap{width:min(112%,620px);margin-left:auto;margin-right:calc((min(100vw - 2 * max(5vw,16px), 1440px) - 100vw) / 2);position:relative}
+.hero .bub{position:absolute;left:52%;bottom:calc(100% + 8px);transform:translateX(-50%);width:min(400px,92%);z-index:3;transform-origin:50% 100%}
+.herotext>*{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+.herotext>:nth-child(2){animation-delay:.12s}.herotext>:nth-child(3){animation-delay:.24s}
+.stage .facewrap{animation:rise 1.1s cubic-bezier(.25,1,.5,1) .35s both;transform-origin:40% 115%}
+.hero .bub{animation:bubIn .5s cubic-bezier(.3,1.5,.5,1) 1.1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes rise{from{transform:translateY(105%) rotate(-55deg)}to{transform:none}}
+.hero .bub{transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
+.stage .facewrap.peeking .bub{scale:0;transition:scale .15s ease-in}
+@keyframes bubIn{from{opacity:0;transform:translateX(-50%) translateY(12px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
+.hero .bub:after{content:"";position:absolute;left:calc(50% - 11px);bottom:-13px;width:22px;height:22px;background:var(--cream);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) skew(-8deg,-8deg)}
+/* speech bubble (shared) */
+.bub{background:var(--cream);border:2px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);padding:10px;transition:box-shadow .2s}
+.bub form{display:flex;gap:8px;align-items:center}
+.bub input{flex:1;font:500 17px "Work Sans";border:0;background:transparent;color:var(--ink);padding:8px 10px;min-height:44px;outline:none}
+.bub input::placeholder{color:#26262899}
+.bub .send{flex:none;font:800 15px "Work Sans";background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:42px}
+.bub .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.bub .more>div{overflow:hidden}
+.bub.open .more{grid-template-rows:1fr}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 6px 6px;border-top:1.5px dashed #26262840;margin-top:6px}
+.chip{font:600 15px "Work Sans";border:0;background:transparent;padding:4px 4px;cursor:pointer;color:var(--ink);text-align:left;border-radius:6px}
+.chip:before{content:"→ ";color:var(--cherry);font-weight:800}
+.chip:hover{background:var(--lav2)}
+.ans{padding:8px 10px 6px;font-size:17px;line-height:1.5}
+.ans .who{display:block;font-weight:700;font-size:13px;color:var(--mute);margin-bottom:2px}
+.afoot{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:700;font-size:15px}
+.afoot button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.afoot .next{color:var(--lavd)}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:5px;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-6px);opacity:.4}}
+/* services */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
+.offer{border-top:3px solid var(--ink);padding-top:18px}
+.offer .n{font-weight:600;font-size:15px;color:var(--mute)}
+.offer h3{margin:6px 0 10px;font-size:clamp(22px,2vw,28px)}
+.offer ul{padding-left:18px;margin:.4em 0 0;font-size:16px}
+/* work */
+.work{background:var(--lime)}
+.seg{display:inline-flex;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-top:28px;flex-wrap:wrap}
+.seg button{font:700 15px "Work Sans";border:0;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--cream)}
+.wopt{margin-top:40px}
+.wopt[hidden]{display:none}
+.meta{display:flex;gap:28px;flex-wrap:wrap;font-size:15px;margin:18px 0 24px}
+.meta b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kind{font-weight:700;font-size:15px;color:var(--mute)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+/* A: sticker sheet */
+.optA{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:start}
+.sheet{background:#fffdf8;border-radius:22px;padding:26px;box-shadow:inset 0 0 0 2px var(--ink),8px 8px 0 var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;position:sticky;top:96px}
+.slot{position:relative;aspect-ratio:1;border:2px dashed #26262844;border-radius:22px}
+.stk{position:absolute;inset:0;cursor:pointer;background:none;border:0;padding:0;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .3s .25s;filter:drop-shadow(2px 0 0 #262628) drop-shadow(-2px 0 0 #262628) drop-shadow(0 2px 0 #262628) drop-shadow(0 -2px 0 #262628) drop-shadow(4px 5px 0 #262628)}
+.stk .body{position:absolute;inset:0;border:7px solid #fff;border-radius:22px;overflow:hidden;background:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--p)),calc(100% - var(--p)) 100%,0 100%);transition:--p .3s ease-out}
+.stk .body img{width:100%;height:100%;object-fit:cover;display:block}
+.stk .flap{position:absolute;right:0;bottom:0;width:var(--p);height:var(--p);clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,#ffffff 0%,#f4f0ea 45%,#ddd5ca 50%,transparent 50%);transition:--p .3s ease-out;pointer-events:none}
+.stk:hover .body,.stk:hover .flap,.stk:focus-visible .body,.stk:focus-visible .flap{--p:56px}
+.stk:hover{transform:rotate(calc(var(--r) * .4)) scale(1.03)}
+.slot.peeled .stk{transform:translate(40px,-40px) rotate(18deg) scale(.7);opacity:0;pointer-events:none}
+.slot.peeled .body,.slot.peeled .flap{--p:120%;transition-duration:.35s}
+.fu-art{width:100%;height:100%;background:#1b1f35;display:grid;place-items:center;align-content:center;gap:8px;color:#f7f5f1;font:700 18px/1.05 "DM Sans",sans-serif;text-align:center}
+.fu-art svg{width:42%}
+.dA .pic{border:2px solid var(--ink);border-radius:20px;overflow:hidden;aspect-ratio:16/10;box-shadow:8px 8px 0 var(--ink);background:#fff}
+.dA .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.dA .pic .fu-art{font-size:clamp(26px,3.4vw,44px);grid-auto-flow:column;justify-content:center;gap:28px;text-align:left}
+.dA .pic .fu-art svg{width:80px}
+.dA .txt{padding-top:28px}
+.dA h3{margin:6px 0 12px}
+.dA p.sum{font-size:18px;max-width:52ch;margin:0}
+.dA.enter{animation:land .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes land{from{transform:translateY(-16px);opacity:0}}
+/* B: card stack */
+.optB{position:relative}
+.card{position:sticky;top:96px;border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(540px,76vh);margin-bottom:40px;transform-origin:50% 0;transition:transform .1s linear,filter .1s}
+.card .txt{padding:clamp(24px,3.5vw,52px);display:flex;flex-direction:column;justify-content:flex-end}
+.card .pic{position:relative;overflow:hidden;border-left:2px solid var(--ink)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .kind{color:inherit;opacity:.75}
+.card .pic .fu-art{position:absolute;inset:0;font-size:clamp(28px,3vw,40px);gap:18px}.card .pic .fu-art svg{width:28%}
+.card p.sum{font-size:18px;max-width:46ch}
+.card .meta b{color:inherit;opacity:.7}
+.card.dark{color:var(--cream)}
+.card.dark .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.card.dark .btn.ghost{background:transparent;color:var(--cream)}
+/* C: index */
+.optC{border-top:3px solid var(--ink)}
+.row{border-bottom:3px solid var(--ink)}
+.rowbtn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;background:none;border:0;padding:22px 0;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.rowbtn .nm{font-size:clamp(32px,5.4vw,76px);font-weight:900;letter-spacing:-.035em;line-height:1;transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.rowbtn:hover .nm{transform:translateX(14px)}
+.rowbtn .kind{text-align:right}
+.rowbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.rowbody>div{overflow:hidden}
+.row.open .rowbody{grid-template-rows:1fr}
+.rowin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:4px 0 36px}
+.rowin .pic{border:2px solid var(--ink);border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#fff}
+.rowin .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.rowin p.sum{font-size:18px;margin-top:0}
+.floaty{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/3;border:6px solid #fff;border-radius:18px;overflow:hidden;pointer-events:none;z-index:15;opacity:0;transition:opacity .2s;box-shadow:0 0 0 2px var(--ink),6px 6px 0 2px var(--ink)}
+.floaty img,.floaty .fu-art{width:100%;height:100%;object-fit:cover}
+/* lab teaser */
+.labband{background:var(--lavd);color:var(--cream)}
+.labband h2{font:400 clamp(48px,7vw,96px)/.95 "Instrument Serif";letter-spacing:-.01em}
+.labrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px;align-items:start}
+.labrow .piece:nth-child(1){grid-column:1/5}.labrow .piece:nth-child(2){grid-column:5/9;margin-top:56px}.labrow .piece:nth-child(3){grid-column:9/13;margin-top:20px}
+/* gallery frames, shared */
+.frame{width:100%;background:var(--cream);border:12px solid #141416;outline:3px solid #c9a15a;outline-offset:-16px;box-shadow:0 18px 0 -8px #0005;position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.35);transform-origin:50% -20px}
+.frame:hover{transform:rotate(var(--t,1.2deg))}
+.piece{display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}
+.plac{background:var(--cream);color:var(--ink);padding:12px 14px;font-size:15px;line-height:1.4;border-left:4px solid var(--cherry);max-width:340px;margin-top:16px}
+.plac b{display:block;font:400 24px/1.05 "Instrument Serif";margin-bottom:2px}
+.plac i{font-style:normal;color:var(--mute);font-size:13px;display:block;margin-bottom:4px}
+.plac .more2{display:none;margin-top:8px}
+.piece.open .more2{display:block}
+.plac .lbl{display:block;background:none;border:0;padding:0;font:700 14px "Work Sans";text-decoration:underline;cursor:pointer;color:var(--ink);margin-top:6px}
+.plac a{font-weight:700}
+.jelly{display:grid;place-items:center;height:100%;background:#fff3a8}
+.jelly button{font:800 20px "Work Sans";background:var(--cherry);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:16px 28px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+.jelly button:hover,.jelly button.boing{animation:jelly .7s}
+@keyframes jelly{0%{transform:scale(1,1)}20%{transform:scale(1.25,.75) translateY(-6px)}40%{transform:scale(.8,1.2) translateY(-16px)}60%{transform:scale(1.1,.9)}80%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
+.term{background:#111312;color:#d6dc82;font:500 14px/1.6 ui-monospace,Menlo,monospace;padding:16px;height:100%;white-space:pre-wrap;overflow:hidden}
+.term .ok{color:#7ee0a0}
+.warpbox{height:100%;display:grid;place-items:center;background:#ffd9b9;overflow:hidden}
+.warpbox svg{width:94%;height:auto}
+.warpin{font:500 15px "Work Sans";border:2px solid var(--ink);border-radius:8px;padding:6px 10px;width:100%;margin-top:6px}
+.funbox{height:100%;display:grid;grid-template-rows:1fr auto;background:#1b1f35;color:#f7f5f1;font-family:"DM Sans",sans-serif}
+.funbox .sw{display:grid;grid-template-columns:repeat(4,1fr)}
+.funbox .sw i{height:34px}
+.rope{height:100%;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#fff6ee,#fff6ee 12px,#f3e9de 12px,#f3e9de 24px);font:italic 400 22px "Instrument Serif";color:var(--mute);text-align:center;padding:10px}
+/* writing */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:44px}
+.post{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.post .kind{font-size:14px}
+.post h3{margin:6px 0 8px;font-size:clamp(22px,2vw,28px)}
+.post p{margin:0 0 14px}
+.post a{margin-top:auto;font-weight:800;text-decoration-thickness:2px;text-underline-offset:4px}
+/* contact */
+.contact{background:var(--cherry)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.form{background:var(--cream);border:2px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--ink);padding:clamp(18px,2.4vw,30px);display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form input,.form textarea{font:500 16px "Work Sans";border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.form textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.need{display:flex;flex-wrap:wrap;gap:8px}
+.need input{position:absolute;opacity:0;pointer-events:none}
+.need span{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:15px}
+.need input:checked+span{background:var(--ink);color:var(--cream)}
+.need input:focus-visible+span{outline:3px solid var(--lavd);outline-offset:2px}
+.sent{display:grid;place-items:center;text-align:center;min-height:300px}
+.foot{background:var(--obs);color:var(--cream);font-size:15px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* lab page */
+.wall{background:linear-gradient(#45438a,#3a3876);color:var(--cream);min-height:100vh}
+.wall h1{font:400 clamp(56px,9vw,128px)/.9 "Instrument Serif";letter-spacing:-.01em}
+.hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(16px,2.4vw,36px);margin-top:56px;align-items:start}
+.h-self{grid-column:1/4}.h-bounce{grid-column:4/9;margin-top:60px}.h-ocp{grid-column:9/13}
+.h-warp{grid-column:1/7}.h-fun{grid-column:7/10;margin-top:40px}.h-next{grid-column:10/13;margin-top:90px}
+/* dock */
+.dock{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:flex-end;gap:10px;visibility:hidden;pointer-events:none}
+.dock.show{visibility:visible;pointer-events:auto}
+.dock.leaving{pointer-events:none}
+.av-ring{transform-box:fill-box;transform-origin:50% 100%}
+.dock.show .av-ring{animation:ringPop .45s cubic-bezier(.34,1.56,.64,1) both}
+.dock.show .av-head{animation:headJump .8s .2s both}
+.dock.show .tease{animation:teaseIn .4s cubic-bezier(.34,1.56,.64,1) .75s both}
+@keyframes ringPop{from{transform:translateY(60%) scale(.2);opacity:0}40%{opacity:1}to{transform:none}}
+@keyframes headJump{0%{transform:translateY(1100px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-70px);animation-timing-function:cubic-bezier(.5,0,.6,1)}72%{transform:translateY(18px);animation-timing-function:cubic-bezier(.4,0,.6,1)}88%{transform:translateY(-6px)}100%{transform:none}}
+.dock.show.leaving .av-head{animation:headDrop .42s both}
+.dock.show.leaving .av-ring{animation:ringOut .28s cubic-bezier(.5,0,.75,0) .34s both}
+.dock.show.leaving .tease,.dock.show.leaving .bub{animation:teaseOut .2s ease-in both}
+@keyframes headDrop{0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}28%{transform:translateY(-50px);animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translateY(1000px)}}
+.dock.show.leaving.fast .av-head{animation:headDropFast .2s cubic-bezier(.5,0,.8,.4) both}
+.dock.show.leaving.fast .av-ring{animation-duration:.16s;animation-delay:.12s}
+.dock.show.leaving.fast .tease,.dock.show.leaving.fast .bub{animation-duration:.12s}
+@keyframes headDropFast{to{transform:translateY(1000px)}}
+@keyframes ringOut{from{transform:none}to{transform:translateY(60%) scale(.2);opacity:0}}
+@keyframes teaseOut{to{opacity:0;transform:translateX(16px) scale(.85)}}
+@keyframes teaseIn{from{opacity:0;transform:translateX(16px) scale(.85)}to{opacity:1;transform:none}}
+.avatar{width:132px;flex:none;background:none;border:0;padding:0;cursor:pointer;transition:transform .2s}
+.avatar:hover{transform:translateY(-3px) rotate(-3deg)}
+.avatar.wiggle{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.tease{background:var(--cream);border:2px solid var(--ink);border-radius:20px 20px 6px 20px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font:700 15px "Work Sans";cursor:pointer;color:var(--ink);margin-bottom:22px;max-width:240px;text-align:left}
+.tease.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.08)}}
+.dock .bub{width:min(360px,calc(100vw - 140px));margin-bottom:22px;border-radius:24px 24px 6px 24px;position:relative}
+.dock .ctx{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:var(--mute);padding:2px 8px 4px}
+.dock .x{background:none;border:0;font:800 18px "Work Sans";cursor:pointer;color:var(--ink);padding:0 4px}
+.dock [hidden]{display:none}
+/* round-2 switcher */
+.r2{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:4px;background:var(--ink);padding:5px;border-radius:999px;box-shadow:0 6px 24px #0004;flex-wrap:wrap;max-width:calc(100vw - 150px)}
+.r2 button{font:700 13px "Work Sans";border:0;border-radius:999px;padding:8px 12px;background:transparent;color:var(--cream);cursor:pointer;white-space:nowrap}
+.r2 button.on{background:var(--cream);color:var(--ink)}
+.notes{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:76px;z-index:49;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--cream);border:2px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);padding:20px;font-size:15px}
+.notes h3{font-size:20px;margin:14px 0 4px}
+.notes ul{padding-left:18px;margin:4px 0}
+.view[hidden],.notes[hidden]{display:none}
+@media(max-width:980px){.offers,.posts{grid-template-columns:1fr}.optA,.cgrid{grid-template-columns:1fr}.sheet{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px}.stk .body{border-width:4px;border-radius:14px}.slot{border-radius:14px}
+.card{grid-template-columns:1fr;grid-template-rows:220px auto}.card .pic{order:-1;border-left:0;border-bottom:2px solid var(--ink)}.rowin{grid-template-columns:1fr}
+.labrow .piece,.hang>*{grid-column:span 6!important;margin-top:0!important}.labrow .piece:nth-child(3){grid-column:1/-1!important}.h-self{grid-column:1/-1!important}}
+@media(max-width:760px){.herogrid{grid-template-columns:1fr}.herotext{padding-bottom:0}.stage{order:-1;min-height:0;padding-top:0;display:flex;flex-direction:column;align-items:center}.stage .facewrap{width:min(72%,300px);margin:110px auto 0}.hero .bub{left:50%;width:min(92vw,360px);bottom:calc(100% + 8px)}.hairtag{right:auto;left:0;top:auto;bottom:6%}.hero .ctas{margin-bottom:48px}
+.two{grid-template-columns:1fr}.labrow .piece,.hang>*{grid-column:1/-1!important}.rowbtn{grid-template-columns:1fr}.rowbtn .kind{text-align:left}.avatar{width:104px}.tease{max-width:180px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="faceArt"><g transform="translate(0,1024) scale(.1,-.1)"><path d="M4716 9689 c-212 -29 -423 -116 -592 -242 -112 -85 -268 -256 -326 -358 l-20 -37 -77 36 c-461 213 -995 -176 -958 -699 l7 -85 -93 -1 c-426 -2 -767 -432 -686 -867 12 -67 6 -79 -56 -107 -108 -49 -231 14 -265 137 -17 59 -22 61 -64 18 -197 -202 -201 -545 -10 -779 l46 -57 -35 -71 c-52 -106 -68 -169 -74 -293 -12 -249 99 -478 293 -606 53 -35 64 -47 59 -63 -3 -11 -9 -65 -12 -121 -16 -276 134 -532 383 -656 72 -35 84 -45 90 -72 49 -225 169 -397 308 -443 28 -9 31 -15 42 -82 38 -226 265 -410 526 -428 l77 -6 5 -61 c16 -175 14 -206 -14 -212 -88 -18 -181 -93 -257 -208 -71 -106 -195 -358 -231 -466 l-31 -95 -168 -76 c-455 -204 -885 -446 -1114 -625 -34 -27 -66 -44 -82 -44 l-27 0 0 -1010 0 -1010 3485 0 3485 0 0 616 c0 505 -2 619 -13 628 -8 6 -26 47 -41 91 -114 335 -331 597 -658 794 -237 143 -773 383 -1141 512 -59 20 -72 29 -87 60 -11 20 -35 57 -55 83 -20 27 -35 49 -33 51 2 1 42 18 90 38 128 52 219 116 353 251 358 360 529 862 586 1725 13 183 13 185 45 233 94 139 174 454 174 683 l0 75 35 14 c118 49 86 236 -40 236 -15 0 -25 3 -23 8 2 4 17 34 34 67 46 89 65 156 73 256 l6 90 57 23 c276 112 416 395 327 659 l-20 59 53 57 c297 314 335 741 91 1010 -64 71 -73 74 -73 23 0 -216 -204 -315 -352 -172 -57 55 -66 93 -50 206 39 268 -23 469 -198 644 -225 224 -536 291 -819 176 l-59 -24 5 37 c20 148 -110 367 -259 436 -76 36 -84 34 -104 -27 -54 -167 -155 -247 -320 -256 -103 -6 -127 3 -261 89 -184 120 -327 182 -499 219 -115 24 -333 34 -438 19z" fill="#fff"/><path d="M4716 9689 c-212 -29 -423 -116 -592 -242 -112 -85 -268 -256 -326 -358 l-20 -37 -77 36 c-461 213 -995 -176 -958 -699 l7 -85 -93 -1 c-426 -2 -767 -432 -686 -867 12 -67 6 -79 -56 -107 -108 -49 -231 14 -265 137 -17 59 -22 61 -64 18 -197 -202 -201 -545 -10 -779 l46 -57 -35 -71 c-52 -106 -68 -169 -74 -293 -12 -249 99 -478 293 -606 53 -35 64 -47 59 -63 -3 -11 -9 -65 -12 -121 -16 -276 134 -532 383 -656 72 -35 84 -45 90 -72 49 -225 169 -397 308 -443 28 -9 31 -15 42 -82 38 -226 265 -410 526 -428 l77 -6 5 -61 c16 -175 14 -206 -14 -212 -88 -18 -181 -93 -257 -208 -71 -106 -195 -358 -231 -466 l-31 -95 -168 -76 c-473 -212 -909 -459 -1127 -638 -38 -31 -76 -62 -84 -69 -14 -11 -9 -19 38 -67 30 -30 58 -55 62 -55 5 0 38 27 73 60 124 115 396 275 906 531 168 85 293 139 319 139 4 0 31 -42 60 -92 167 -295 538 -689 953 -1011 139 -109 382 -276 418 -289 107 -37 229 99 340 379 70 178 178 352 251 406 27 20 28 20 70 1 106 -47 255 -239 333 -428 l33 -81 -24 -94 c-50 -195 -54 -378 -18 -793 l18 -208 73 0 73 0 0 38 c0 20 -7 109 -15 197 -8 88 -15 262 -15 386 0 323 14 358 276 695 299 384 376 544 459 949 21 104 23 109 51 117 43 12 109 -63 179 -205 53 -107 55 -115 55 -192 0 -191 -90 -516 -221 -794 -56 -119 -63 -120 -114 -18 -43 87 -31 139 60 247 79 95 111 188 86 249 -32 75 -132 56 -147 -28 -9 -48 -17 -63 -85 -154 -98 -131 -114 -247 -50 -382 75 -160 196 -221 281 -140 35 34 41 46 149 300 150 355 194 519 195 717 1 123 2 127 20 104 6 -8 76 -39 156 -69 160 -60 596 -258 760 -344 401 -211 589 -423 711 -798 18 -55 33 -101 34 -102 3 -6 112 30 128 41 16 13 15 19 -18 117 -147 426 -375 672 -860 925 -209 109 -692 315 -948 405 -59 20 -72 29 -87 60 -11 20 -35 57 -55 83 -20 27 -35 49 -33 51 2 1 42 18 90 38 128 52 219 116 353 251 358 360 529 862 586 1725 13 183 13 185 45 233 94 139 174 454 174 683 l0 75 35 14 c118 49 86 236 -40 236 -15 0 -25 3 -23 8 2 4 17 34 34 67 46 89 65 156 73 256 l6 90 57 23 c276 112 416 395 327 659 l-20 59 53 57 c297 314 335 741 91 1010 -64 71 -73 74 -73 23 0 -216 -204 -315 -352 -172 -57 55 -66 93 -50 206 39 268 -23 469 -198 644 -225 224 -536 291 -819 176 l-59 -24 5 37 c20 148 -110 367 -259 436 -76 36 -84 34 -104 -27 -54 -167 -155 -247 -320 -256 -103 -6 -127 3 -261 89 -184 120 -327 182 -499 219 -115 24 -333 34 -438 19z m-48 -1784 c173 -41 274 -130 370 -325 145 -298 367 -450 657 -450 196 0 334 59 456 196 l36 40 33 -70 c70 -147 232 -268 446 -332 97 -29 267 -38 405 -21 l66 8 11 -98 c12 -102 35 -342 48 -497 l7 -89 -47 7 c-258 39 -624 34 -800 -10 -117 -30 -223 -103 -257 -177 -10 -22 -13 -22 -168 -19 -139 3 -165 1 -216 -17 -32 -12 -59 -20 -60 -18 -1 1 -7 16 -14 34 -20 51 -108 127 -175 152 -143 53 -360 76 -636 68 -277 -9 -440 -41 -545 -108 -26 -16 -63 -36 -83 -44 -21 -7 -77 -29 -127 -48 -104 -41 -208 -64 -327 -73 l-83 -7 -13 73 c-7 40 -24 102 -38 138 l-27 65 56 49 c309 271 423 772 273 1194 -38 105 -102 224 -153 284 -42 49 -42 50 15 50 26 0 124 9 217 21 94 11 222 27 285 34 132 16 295 12 388 -10z m2427 -1785 c111 -17 102 -6 111 -138 4 -64 4 -283 1 -487 -8 -416 -2 -390 -85 -416 -104 -31 -490 -15 -571 24 -19 9 -39 47 -86 162 -34 83 -94 222 -134 310 -123 272 -142 355 -100 441 32 67 96 97 244 114 92 11 531 4 620 -10z m-1787 -14 c88 -22 156 -60 189 -103 27 -36 28 -39 27 -162 -3 -346 -116 -658 -267 -737 -137 -72 -552 -94 -724 -38 -172 56 -252 273 -253 685 0 282 32 331 237 358 43 6 92 13 108 15 87 12 623 -2 683 -18z m-1186 -311 c-11 -338 60 -632 185 -766 116 -124 215 -154 508 -154 342 0 496 43 629 178 139 140 225 423 238 782 l3 70 141 -4 c78 -2 161 1 186 6 l44 10 11 -71 c7 -53 32 -122 95 -266 237 -542 275 -666 233 -767 -8 -19 -15 -37 -15 -39 0 -2 38 -4 85 -4 l84 0 10 38 c6 20 11 56 11 80 0 37 3 43 18 38 88 -28 436 -35 535 -12 l57 13 0 -37 c0 -119 -48 -518 -86 -706 -186 -941 -771 -1410 -1634 -1310 -307 36 -689 164 -1000 336 -74 41 -75 41 -108 25 l-33 -15 33 -43 c149 -189 360 -355 618 -486 238 -121 390 -164 700 -196 85 -9 163 -17 172 -18 39 -4 -74 -267 -189 -442 -61 -92 -259 -366 -287 -397 -27 -30 -35 -22 -81 77 -91 196 -219 341 -367 415 -44 22 -87 40 -96 40 -24 0 -287 130 -433 215 -344 199 -574 373 -817 617 l-153 154 17 94 c14 79 15 138 11 345 -7 311 -34 496 -118 819 l-10 39 -51 -6 c-29 -4 -54 -11 -57 -16 -11 -17 -61 -31 -115 -31 -239 0 -558 254 -675 538 -85 205 -100 473 -35 606 67 137 259 250 393 232 148 -20 257 -124 427 -406 91 -150 101 -158 204 -159 112 -1 187 38 224 118 19 43 21 63 20 282 l0 236 93 7 c88 6 202 23 311 46 36 8 51 17 55 31 12 45 14 10 9 -136z m3271 87 c22 -19 23 -105 2 -247 -33 -224 -43 -215 -44 43 -1 245 -2 241 42 204z m-4178 -2572 c-11 -36 32 -154 85 -234 104 -155 391 -427 620 -587 188 -132 632 -387 703 -404 35 -9 35 -7 -21 -71 -66 -74 -123 -177 -209 -376 -64 -150 -128 -268 -154 -284 -5 -3 -46 21 -92 52 -508 355 -999 845 -1216 1213 -31 52 -32 55 -20 110 18 87 56 185 122 315 88 173 208 349 182 266z M4808 6830 c-238 -40 -430 -201 -446 -372 -5 -57 -4 -61 14 -54 40 16 283 76 369 91 114 20 286 21 406 1 52 -8 121 -17 155 -21 l60 -6 18 38 c48 100 23 244 -49 285 -78 44 -365 65 -527 38z M6484 6796 c-139 -34 -195 -121 -160 -250 26 -96 18 -92 147 -61 228 55 425 42 623 -40 48 -20 -16 155 -83 228 -105 113 -340 168 -527 123z M2613 5481 c-66 -29 -48 -151 23 -151 39 0 118 -25 157 -50 l46 -29 -24 -50 c-60 -124 -79 -251 -44 -295 40 -50 128 -20 130 45 1 38 34 134 44 131 9 -4 17 -22 59 -133 29 -79 111 -92 144 -23 40 85 -107 370 -243 471 -92 69 -233 109 -292 84z M5000 4076 c0 -7 147 -124 209 -165 93 -63 236 -128 348 -158 135 -36 393 -39 516 -5 159 44 300 140 403 273 l45 59 -100 0 c-96 0 -100 -1 -123 -27 -25 -29 -32 -34 -113 -82 -207 -122 -527 -116 -787 15 -47 24 -81 34 -113 34 -43 0 -45 1 -45 30 l0 30 -120 0 c-66 0 -120 -2 -120 -4z M4833 1690 c-89 -54 -81 -179 13 -210 40 -13 64 -7 103 26 110 93 6 259 -116 184z M5503 950 c-66 -40 -78 -124 -24 -172 100 -90 237 67 142 163 -35 34 -72 37 -118 9z" fill="#141416"/></g></g><g id="stacheArt"><g transform="translate(440,625) scale(.1,-.1)"><path d="M1132 768 c-7 -7 -12 -21 -12 -33 0 -21 -3 -21 -147 -17 -173 5 -267 -9 -425 -64 -273 -95 -424 -284 -346 -434 46 -89 133 -118 244 -81 70 23 91 18 133 -33 22 -26 673 -22 776 5 77 20 155 54 206 90 26 19 28 18 80 -5 67 -29 187 -63 257 -72 43 -5 50 -9 41 -20 -10 -12 4 -14 84 -14 67 0 98 4 106 14 6 7 38 16 71 19 188 20 285 105 285 252 0 146 -115 259 -305 299 -36 7 -64 17 -63 22 1 5 9 26 17 47 l16 37 -83 0 c-84 0 -84 0 -125 -39 -64 -61 -136 -84 -267 -85 -122 -1 -145 5 -323 80 -108 46 -194 58 -220 32z" fill="#141416" stroke="#141416" stroke-width="12" stroke-linejoin="round"/></g></g></defs></svg>
+
+
+<header class="nav" id="nav">
+<b data-go="home">nando rossi</b>
+<nav><a data-go="work">Work</a><a data-go="lab" id="navlab">Lab</a><a data-go="writing">Writing</a><a data-go="contact">Contact</a></nav>
+</header>
+
+<main class="view" id="v-home">
+<section class="band hero" id="top" data-nav="#c6c2f2" data-ctx="general">
+<div class="wrap herogrid">
+<div class="herotext">
+<h1>I design the look, the logo and the app. Lately I build them too.</h1>
+<p class="lead">I'm Nando, an independent design engineer in Prague. For 20 years I've made brands and products for Disney, the Berlin Philharmonic and TestFlight. Today I work in your Figma and your repo, shipping components, design systems and pull requests your engineers can merge.</p>
+<div class="ctas"><button class="btn" data-go="contact">Start a project</button><button class="btn ghost" data-go="work">See the work</button></div>
+</div>
+<div class="stage">
+<div class="facewrap"><div class="bub" id="heroBub"></div><svg class="face flip" data-face viewBox="136 40 744 862" role="img" aria-label="Cartoon portrait of Nando Rossi"><use href="#faceArt"/><ellipse class="pupil" cx="492" cy="462" rx="16" ry="25" fill="#141416"/><ellipse class="pupil" cx="662" cy="462" rx="17" ry="25" fill="#141416"/><g class="hair"></g><rect class="hairhit" x="440" y="520" width="290" height="140" fill="transparent" style="cursor:pointer"/></svg><span class="hairtag"></span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="services" data-nav="#fff6ee" data-ctx="general">
+<div class="wrap">
+<div class="head2"><h2>Design is the core.<br>Code is how I hand it over.</h2><p class="lead">Most designers stop at the Figma file. I keep going until it's live, working inside your team and your stack, with AI doing the busywork.</p></div>
+<div class="offers">
+<div class="offer"><span class="n">For AI startups and product teams</span><h3>Design engineering</h3><p>I join your team for a sprint or a season and ship real UI with your engineers.</p><ul><li>Design systems in Figma and in code</li><li>Components and pull requests in your repo</li><li>Prototypes that grow into the product</li></ul></div>
+<div class="offer"><span class="n">For apps on every screen</span><h3>Product design</h3><p>Apps people keep opening, across phone, web and TV.</p><ul><li>Product strategy and UX</li><li>Multi-platform UI, accessible by default</li><li>Research and usability testing</li></ul></div>
+<div class="offer"><span class="n">For events and brands</span><h3>Brand systems</h3><p>Identities that ship as a living website your team can use.</p><ul><li>Logo, colour, type and voice</li><li>Signage, social and stage</li><li>A coded brand guide, not a PDF</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band work" id="work" data-nav="#d6dc82" data-ctx="work">
+<div class="wrap">
+<div class="head2"><h2>Selected work</h2><p class="lead">Four projects, each in about a minute. Want the longer story? Ask me.</p></div>
+<div class="seg" role="tablist" aria-label="Layout options"><button data-opt="A">Option A · Sticker sheet</button><button data-opt="B" class="on">Option B · Card stack</button><button data-opt="C">Option C · Index</button></div>
+<div class="wopt optA" id="optA" hidden><div class="sheet" id="sheet"></div><div id="dA"></div></div>
+<div class="wopt optB" id="optB"></div>
+<div class="wopt optC" id="optC" hidden></div>
+</div>
+<div class="floaty" id="floaty"></div>
+</section>
+
+<section class="band labband" id="labteaser" data-nav="#45438a" data-ctx="lab">
+<div class="wrap">
+<div class="head2"><h2>From the lab</h2><p class="lead">Small tools I build to learn new tech with AI. All live, all open source.</p></div>
+<div class="labrow" id="labrow"></div>
+<p style="margin-top:48px"><button class="btn" style="background:var(--cream);color:var(--ink);border-color:var(--cream)" data-go="lab">Walk into the lab →</button></p>
+</div>
+</section>
+
+<section class="band" id="writing" data-nav="#fff6ee" data-ctx="general">
+<div class="wrap">
+<div class="head2"><h2>Writing</h2><button class="btn ghost" data-go="writing">All writing →</button></div>
+<div class="posts">
+<article class="post"><span class="kind">Essay · 6 min</span><h3>Designers belong in the repo</h3><p>Why handing off a Figma file isn't enough anymore, and what I do instead.</p><a href="#writing">Read the essay →</a></article>
+<article class="post"><span class="kind">Build notes · 4 min</span><h3>Shipping a CLI as a designer</h3><p>What I learned making OCP: naming commands is interface design too.</p><a href="#writing">Read the notes →</a></article>
+<article class="post"><span class="kind">Case notes · 5 min</span><h3>A brand guide that's a website</h3><p>How the Freelance Unlocked rebrand went from PDF thinking to a live site.</p><a href="#writing">Read the case notes →</a></article>
+</div>
+<p style="font-size:14px;color:var(--mute);margin-top:28px">Sample titles until the first posts are live.</p>
+</div>
+</section>
+
+<section class="band contact" id="contact" data-nav="#d86072" data-ctx="contact">
+<div class="wrap cgrid">
+<div>
+<h2>Got a product, a brand or a messy repo?</h2>
+<p class="lead">Tell me a little about it. I reply within one working day, usually sooner.</p>
+<div class="status" style="margin:8px 0 4px"><i></i><span>Taking on new projects for early 2027</span></div>
+<p id="clock" style="font-size:19px;font-weight:600"></p>
+<p>I also mentor on ADPList, run workshops and give talks.</p>
+</div>
+<form class="form" id="cform">
+<div class="two"><label>Name<input id="c-name" required autocomplete="name"></label><label>Email<input id="c-email" type="email" required autocomplete="email"></label></div>
+<div><b style="font-size:15px">What do you need?</b><div class="need" style="margin-top:8px">
+<label><input type="checkbox" name="need" value="eng"><span>Design engineering</span></label>
+<label><input type="checkbox" name="need" value="product"><span>Product design</span></label>
+<label><input type="checkbox" name="need" value="brand"><span>Brand system</span></label>
+<label><input type="checkbox" name="need" value="unsure"><span>Not sure yet</span></label></div></div>
+<label>Tell me about it<textarea id="c-msg" placeholder="What you're building, your team, a rough timeline"></textarea></label>
+<button class="btn" type="submit" style="justify-self:start">Send it over</button>
+</form>
+</div>
+</section>
+</main>
+
+<main class="view" id="v-lab" hidden>
+<section class="band wall" data-nav="#45438a" data-ctx="lab">
+<div class="wrap">
+<h1>The Lab</h1>
+<p class="lead" style="margin-top:14px">Small tools I build to learn, mostly with AI. Every piece is live. Touch everything, it's that kind of museum.</p>
+<div class="hang">
+<div class="piece h-self"><div class="frame" style="--t:-1.4deg"><div style="background:var(--lav);padding:18px 18px 0"><svg class="face flip" data-face viewBox="120 40 760 790" role="img" aria-label="Cartoon portrait of Nando"><use href="#faceArt"/><ellipse class="pupil" cx="492" cy="462" rx="16" ry="25" fill="#141416"/><ellipse class="pupil" cx="662" cy="462" rx="17" ry="25" fill="#141416"/><g class="hair"></g><rect class="hairhit" x="440" y="520" width="290" height="140" fill="transparent" style="cursor:pointer"/></svg></div></div>
+<div class="plac"><b>The artist</b><i>Self-portrait, ink on screen</i>Designer who codes. Pieces shown here were made between client projects.</div></div>
+<div class="piece h-bounce"><div class="frame" style="aspect-ratio:4/3;--t:1.2deg"><div class="jelly"><button class="jellyBtn">Hover me!</button></div></div>
+<div class="plac"><b>BouncyGen</b><i>Springs, sliders and exportable code · MIT licence</i>A playground for tuning button animations, with presets like Jelly Pop and Rubber Duck.<div class="more2">Tune scale, lift, wobble, squash, stiffness, damping and mass, then copy the result as CSS, Tailwind, Framer or React Spring. <a href="https://bounce.nan.do">Try it</a> · <a href="https://github.com/nandorocker/bouncygen">GitHub</a></div><button class="lbl">Read the label</button></div></div>
+<div class="piece h-ocp"><div class="frame" style="aspect-ratio:4/5;--t:-1deg"><div class="term" id="term"></div></div>
+<div class="plac"><b>OCP</b><i>Command-line tool · AGPL-3.0</i>"Take your coding agent setup anywhere you work."<div class="more2">One source for your coding agent's setup, synced to every machine with profiles and optional Git sync. Supports OpenCode today. <a href="https://ocp.nan.do">Visit</a></div><button class="lbl">Read the label</button></div></div>
+<div class="piece h-warp"><div class="frame" style="aspect-ratio:16/9;--t:.8deg"><div class="warpbox"><svg id="warpSvg" viewBox="0 0 600 260"></svg></div></div>
+<div class="plac" style="max-width:420px"><b>Warp &amp; Shear</b><i>Type tool · exports SVG and PNG</i>Type something to warp. This is a tiny version; the real one has presets and exports.<input class="warpin" id="warpIn" value="hire nando" maxlength="18" aria-label="Text to warp"><div class="more2">Highlights with *stars*, size steps with ^ and ~, randomize, nudge, save presets. <a href="https://warp.nan.do">Open the tool</a></div><button class="lbl">Read the label</button></div></div>
+<div class="piece h-fun"><div class="frame" style="aspect-ratio:3/4;--t:-1.2deg"><div class="funbox"><div style="display:grid;place-items:center;align-content:center;gap:10px;padding:16px;text-align:center"><svg viewBox="0 0 60 70" width="70" fill="none" stroke="#FF5930" stroke-width="7" stroke-linecap="round"><path d="M14 30V20a16 16 0 0 1 30-8"/><rect x="6" y="30" width="48" height="34" rx="8" fill="#FF5930" stroke="none"/></svg><b style="font-size:22px;line-height:1">Brand system<br>as a website</b></div><div class="sw"><i style="background:#FF5930"></i><i style="background:#2b3358"></i><i style="background:#BFD7E8"></i><i style="background:#F7F5F1"></i></div></div></div>
+<div class="plac"><b>Freelance Unlocked brand system</b><i>Coded brand guide, 2026</i>The rebrand, delivered as a live site the team pulls from.<div class="more2">Logo, colour, type, signage, social and stage, plus a page on working with AI. <a href="https://fun-branding-system.pages.dev/">See the system</a></div><button class="lbl">Read the label</button></div></div>
+<div class="piece h-next"><div class="frame" style="aspect-ratio:1;--t:1deg"><div class="rope">Reserved for<br>the next piece</div></div>
+<div class="plac"><b>Coming soon</b><i>Work in progress</i>Open source contributions and new experiments hang here next.</div></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band foot" style="padding-block:40px"><div class="wrap"><span>© 2026 Nando Rossi · design engineer in Prague</span><span>GitHub · LinkedIn · ADPList</span></div></footer>
+
+<div class="dock" id="dock" aria-label="Ask Nando">
+<button class="tease" id="tease">Ask me anything</button>
+<div class="bub" id="dockBub" hidden></div>
+<button class="avatar" id="avatar" aria-label="Ask Nando a question"><svg viewBox="104 40 772 920" class="face flip" aria-hidden="true"><defs><clipPath id="avclip"><circle cx="490" cy="572" r="375"/><rect x="0" y="0" width="1024" height="572"/></clipPath></defs><circle class="av-ring" cx="490" cy="572" r="375" fill="#c6c2f2" stroke="#262628" stroke-width="18"/><g clip-path="url(#avclip)"><g class="av-head"><use href="#faceArt"/><ellipse class="pupil" cx="505" cy="464" rx="16" ry="25" fill="#141416"/><ellipse class="pupil" cx="675" cy="464" rx="17" ry="25" fill="#141416"/><g class="hair"></g></g></g><path class="av-ring" d="M115 572 A375 375 0 0 0 865 572" fill="none" stroke="#262628" stroke-width="18"/></svg></button>
+</div>
+
+<div class="r2" aria-label="Round 3 controls"><button data-go="home" class="on" id="r2home">Home</button><button data-go="lab" id="r2lab">Lab</button><button id="r2dock" class="on">Floating head</button><button id="r2notes">Notes</button></div>
+<aside class="notes" id="notes" hidden>
+<h3 style="margin-top:0">Round 3: what changed</h3>
+<ul><li>The speech bubble is the ask box. Focus it to see suggestions; your answer replaces the input.</li><li>Head is bigger and higher, shirt is white.</li><li>New option: the floating head. Scroll past the hero and I move to the bottom right. Opening a project changes what I offer to explain.</li><li>Proof lines are gone from services.</li><li>Selected work has three layouts to compare. Each has one reading order: picture, title, summary, two facts, two actions.</li><li>Stickers peel as a whole, showing the white back.</li><li>Lab teaser now matches the Lab page.</li><li>Writing has calls to action.</li><li>Prague, and the full Freelance Unlocked rebrand plus the 2026 and 2027 conferences.</li></ul>
+<h3>Live answers</h3>
+<p>Suggested questions have written answers. Typed questions are answered by Claude from a fact sheet about you, using the viewer's own Claude account here. On the real site this runs behind your own API key.</p>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- facial hair ---------- */
+const NOSE='<path d="M646 538 C652 560 640 572 610 567" fill="none" stroke="#141416" stroke-width="15" stroke-linecap="round"/>';
+const LIP='<path d="M512 612 Q575 626 645 612" fill="none" stroke="#141416" stroke-width="12" stroke-linecap="round"/>';
+const CHEV='<path d="M478 604 C494 566 542 556 575 566 C608 556 656 566 672 604 C642 594 608 596 575 604 C542 596 508 594 478 604Z" fill="#141416"/>';
+const HAIR=[
+["The Nando",'<use href="#stacheArt"/>'],
+["The Handlebar",NOSE+'<g fill="none" stroke="#141416" stroke-width="24" stroke-linecap="round"><path d="M575 590 C540 572 500 578 476 600 C460 614 444 600 456 586"/><path d="M575 590 C610 572 650 578 674 600 C690 614 706 600 694 586"/></g>'+LIP],
+["The Walrus",NOSE+'<path d="M466 580 C476 548 540 546 575 558 C610 546 674 548 684 580 C694 616 672 640 652 628 C642 654 620 646 612 630 C600 652 580 646 575 630 C568 650 548 652 540 630 C528 650 504 646 498 628 C478 640 456 614 466 580Z" fill="#141416"/>'],
+["The Chevron",NOSE+CHEV],
+["The Pencil",NOSE+'<path d="M522 592 Q575 580 628 592" fill="none" stroke="#141416" stroke-width="10" stroke-linecap="round"/>'+LIP],
+["The Van Dyke",NOSE+'<path d="M500 600 C520 576 550 572 575 580 C600 572 630 576 650 600 C625 594 600 596 575 602 C550 596 525 594 500 600Z" fill="#141416"/><path d="M548 668 C562 656 590 656 604 668 C610 702 594 730 576 734 C558 730 542 702 548 668Z" fill="#141416"/>'],
+["The Full Beard",NOSE+'<path fill-rule="evenodd" fill="#141416" d="M342 572 C352 600 380 612 404 578 C430 628 470 650 520 656 C560 662 610 660 650 648 C690 632 706 600 720 560 C726 640 700 712 652 744 C620 764 590 770 560 768 C470 760 370 700 342 572Z M520 628 C540 646 610 646 630 628 C620 660 530 660 520 628Z"/>'+CHEV],
+["Clean shaven",NOSE+LIP]];
+let hi=0;
+const paintHair=()=>{$$('.face .hair').forEach(g=>g.innerHTML=HAIR[hi][1])};
+paintHair();
+$$('.face .hairhit').forEach(h=>h.addEventListener('click',()=>{hi=(hi+1)%HAIR.length;paintHair();const tag=h.closest('.facewrap')?.querySelector('.hairtag');if(tag){tag.textContent=HAIR[hi][0];tag.classList.add('show');clearTimeout(tag._t);tag._t=setTimeout(()=>tag.classList.remove('show'),1400)}}));
+
+/* ---------- eyes ---------- */
+document.addEventListener('pointermove',e=>{$$('[data-face]').forEach(f=>{const r=f.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const fl=f.classList.contains('flip');const cx=r.left+r.width*(fl?.4:.6),cy=r.top+r.height*.48;const dx=(e.clientX-cx)*(fl?-1:1),dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/260)*11;f.querySelectorAll('.pupil').forEach(p=>p.style.transform=`translate(${dx/d*m}px,${dy/d*m*1.25}px)`)})});
+if(!reduce)setInterval(()=>{$$('.face .pupil').forEach(p=>{p.setAttribute('ry','3');setTimeout(()=>p.setAttribute('ry','25'),130)})},4200);
+
+/* ---------- projects ---------- */
+const PAD='<svg viewBox="0 0 60 70" fill="none" stroke="#FF5930" stroke-width="7" stroke-linecap="round"><path d="M14 30V20a16 16 0 0 1 30-8"/><rect x="6" y="30" width="48" height="34" rx="8" fill="#FF5930" stroke="none"/></svg>';
+const P={
+fu:{name:"Freelance Unlocked",kind:"Rebrand and conference design · 2026 to 2027",r:"-3deg",bg:"#1b1f35",dark:1,art:`<div class="fu-art">${PAD}<span>Freelance<br>Unlocked</span></div>`,
+ title:"A full rebrand for Berlin's freelancer conference",sum:"I redesigned Freelance Unlocked from the logo up, then designed the 2026 and 2027 conferences with it: signage, social and stage. The brand guide ships as a live website the team actually uses.",
+ meta:[["Role","Brand designer"],["Delivered","New brand + two conferences"]],link:"https://fun-branding-system.pages.dev/",linkText:"See the brand system",
+ qs:["What did you make for Freelance Unlocked?","Why a website instead of a brand PDF?","Can you do this for my event?"]},
+tf:{name:"TestFlight",kind:"Brand and product · from 2011",r:"2.5deg",bg:"#2a7fd4",dark:1,img:"tf-char.jpg",
+ title:"Made beta testing painless, and gave it a pilot",sum:"TestFlight started as a fix for our own pain: getting test builds to testers took hours of manual steps. I led product design and built a blueprint world and a mascot around it. Apple later acquired it.",
+ meta:[["Role","Lead product designer"],["Outcome","Acquired by Apple"]],link:"#",linkText:"Read the case study",
+ qs:["How did TestFlight start?","Who drew TestFlight Guy?","How would you do it today?"]},
+dch:{name:"Berlin Philharmonic",kind:"Product design · Digital Concert Hall",r:"-1.5deg",bg:"#262628",dark:1,img:"dch-tv.jpg",
+ title:"One concert hall on every screen",sum:"The Digital Concert Hall streams the orchestra to almost any device. With my studio Ox, I rebuilt the Apple TV app from scratch, then turned it into a design system every platform could share.",
+ meta:[["Role","Design lead, via Ox"],["Outcome","App of the Year, Japan"]],link:"#",linkText:"Read the case study",
+ qs:["What did you do for the Philharmonic?","Why start with the TV app?","What was the design system for?"]},
+ss:{name:"Disney SpellStruck",kind:"Game UX and UI · Apple Arcade",r:"3deg",bg:"#7b5cd6",dark:1,img:"ss-ui.jpg",
+ title:"Disney magic in a word game, on phone, tablet and TV",sum:"With Artist Arcade and the co-creator of Words With Friends, I designed the player experience for an Apple Arcade game starring Disney characters. It topped charts and was featured at WWDC.",
+ meta:[["Role","UX and UI design"],["Outcome","Featured at WWDC"]],link:"#",linkText:"Read the case study",
+ qs:["What made SpellStruck hard?","How did you handle gamepads and TV?","Who did you work with?"]}};
+const pic=k=>P[k].art||`<img src="${P[k].img}" alt="">`;
+const metaH=k=>`<div class="meta">${P[k].meta.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div>`;
+const askBtn=(k,cls='')=>`<button class="btn ask ${cls}" data-askabout="${k}">${MINI}Ask me about it</button>`;
+const MINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11.5H10l-6 4.5z"/><path d="M9.6 8.6a2.4 2.4 0 1 1 3.2 2.3c-.5.2-.8.6-.8 1.1v.4"/><path d="M12 14.6h.01"/></svg>';
+const actions=k=>`<div class="actions"><a class="btn" href="${P[k].link}">${P[k].linkText}</a>${askBtn(k)}</div>`;
+
+/* option A */
+$('#sheet').innerHTML=Object.keys(P).map(k=>`<div class="slot" data-k="${k}"><button class="stk" style="--r:${P[k].r}" aria-label="Open ${P[k].name}"><span class="body">${pic(k)}</span><span class="flap"></span></button></div>`).join('');
+const openA=(k,quiet)=>{$$('#sheet .slot').forEach(s=>s.classList.toggle('peeled',s.dataset.k===k));
+ $('#dA').innerHTML=`<article class="dA${quiet?'':' enter'}"><div class="pic">${pic(k)}</div><div class="txt"><span class="kind">${P[k].kind}</span><h3>${P[k].title}</h3><p class="sum">${P[k].sum}</p>${metaH(k)}${actions(k)}</div></article>`;if(!quiet)setProject(k)};
+$('#sheet').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s)openA(s.dataset.k)});
+openA('fu',true);
+/* option B */
+$('#optB').innerHTML=Object.keys(P).map((k,i)=>`<article class="card${P[k].dark?' dark':''}" data-k="${k}" style="background:${P[k].bg};top:${96+i*16}px"><div class="txt"><span class="kind">${P[k].kind}</span><h3 style="font-size:clamp(28px,3.4vw,48px);margin:8px 0 14px">${P[k].title}</h3><p class="sum">${P[k].sum}</p>${metaH(k)}${actions(k)}</div><div class="pic">${pic(k)}</div></article>`).join('');
+const cards=$$('#optB .card');
+const stackFx=()=>{if($('#optB').hidden)return;cards.forEach((c,i)=>{const n=cards[i+1];if(!n){c.style.transform='';return}const t=c.getBoundingClientRect().top,nt=n.getBoundingClientRect().top,h=c.offsetHeight;const k=Math.max(0,Math.min(1,1-(nt-t)/h));c.style.transform=`scale(${1-k*.06})`;c.style.filter=`brightness(${1-k*.25})`})};
+addEventListener('scroll',stackFx,{passive:true});
+const ioB=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!$('#optB').hidden)setProject(e.target.dataset.k,true)}),{rootMargin:'-40% 0px -50% 0px'});cards.forEach(c=>ioB.observe(c));
+/* option C */
+$('#optC').innerHTML=Object.keys(P).map(k=>`<div class="row" data-k="${k}"><button class="rowbtn" aria-expanded="false"><span class="nm">${P[k].name}</span><span class="kind">${P[k].kind}</span></button><div class="rowbody"><div><div class="rowin"><div class="pic">${pic(k)}</div><div><h3 style="margin-bottom:12px">${P[k].title}</h3><p class="sum">${P[k].sum}</p>${metaH(k)}${actions(k)}</div></div></div></div></div>`).join('');
+const floaty=$('#floaty');let fx=0,fy=0,tx=0,ty=0,vx=0,hoverK=null;
+$('#optC').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(!r||r.classList.contains('open')||matchMedia('(hover:none)').matches){floaty.style.opacity=0;return}if(hoverK!==r.dataset.k){hoverK=r.dataset.k;floaty.innerHTML=pic(hoverK)}floaty.style.opacity=1});
+$('#optC').addEventListener('pointerleave',()=>{floaty.style.opacity=0;hoverK=null});
+$('#optC').addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-110;if(e.target.closest('.row.open'))floaty.style.opacity=0});
+const loop=()=>{const nx=fx+(tx-fx)*.18;vx=nx-fx;fx=nx;fy+=(ty-fy)*.18;floaty.style.transform=`translate(${fx}px,${fy}px) rotate(${Math.max(-12,Math.min(12,vx*.6))}deg)`;requestAnimationFrame(loop)};if(!reduce)loop();
+$('#optC').addEventListener('click',e=>{const b=e.target.closest('.rowbtn');if(!b)return;const r=b.parentElement;const open=!r.classList.contains('open');$$('#optC .row').forEach(x=>{x.classList.remove('open');x.querySelector('.rowbtn').setAttribute('aria-expanded','false')});if(open){r.classList.add('open');b.setAttribute('aria-expanded','true');floaty.style.opacity=0;setProject(r.dataset.k);setTimeout(()=>{const y=r.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?'auto':'smooth'})},reduce?0:480)}});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));['A','B','C'].forEach(o=>$('#opt'+o).hidden=o!==b.dataset.opt);floaty.style.opacity=0;try{localStorage.setItem('wopt',b.dataset.opt)}catch(e){}}));
+try{const o=localStorage.getItem('wopt');o&&$(`.seg [data-opt="${o}"]`)?.click()}catch(e){}
+
+/* ---------- lab ---------- */
+$('#labrow').innerHTML=[["BouncyGen","Tune springy buttons, export the code.",'<div class="jelly"><button class="jellyBtn" tabindex="-1">Boing</button></div>','4/3'],["OCP","Your coding agent setup, on every machine.",'<div class="term">$ ocp sync\n<span class="ok">✓ In sync on 3 machines</span></div>','4/3'],["Warp & Shear","Type something, then warp it.",'<div class="warpbox"><svg viewBox="0 0 600 260" class="warpMini"></svg></div>','4/3']].map((x,i)=>`<div class="piece" data-go="lab"><div class="frame" style="aspect-ratio:${x[3]};--t:${i%2?-1:1.2}deg">${x[2]}</div><div class="plac"><b>${x[0]}</b>${x[1]}</div></div>`).join('');
+$$('.plac .lbl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const p=b.closest('.piece');p.classList.toggle('open');b.textContent=p.classList.contains('open')?'Close the label':'Read the label'}));
+$$('.jellyBtn').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing')}));
+const warp=(svg,txt)=>{const t=[...txt.slice(0,18)];const n=t.length||1;const w=560/n;svg.innerHTML=t.map((c,i)=>{const a=Math.sin(i/n*Math.PI*2)*18,sk=Math.cos(i/n*Math.PI*2)*22,sy=1+Math.sin(i/n*Math.PI)*.9;return `<text x="${20+i*w+w/2}" y="170" text-anchor="middle" font-family="Work Sans" font-weight="900" font-size="${Math.min(120,w*1.5)}" fill="${i%2?'#262628':'#d86072'}" transform="translate(0 ${a}) skewX(${sk}) scale(1 ${sy.toFixed(2)})" transform-origin="${20+i*w+w/2} 170">${esc(c)}</text>`}).join('')};
+const wi=$('#warpIn');warp($('#warpSvg'),wi.value);wi.addEventListener('input',()=>warp($('#warpSvg'),wi.value||' '));
+$$('.warpMini').forEach(s=>warp(s,'warp'));
+const lines=['$ ocp setup','✓ Created ~/.ocp/ocp.yaml','$ ocp use work','✓ Profile "work" active','$ ocp apply','✓ OpenCode config written','$ ocp sync','✓ In sync on 3 machines','$ ocp status','✓ All good. Go build.'];
+let li=0;const term=$('#term');const tick=()=>{li=(li+1)%(lines.length+3);term.innerHTML=lines.slice(0,Math.min(li,lines.length)).map(l=>l.startsWith('✓')?`<span class="ok">${l}</span>`:l).join('\n')};if(!reduce){tick();setInterval(tick,900)}else term.innerHTML=lines.join('\n');
+
+/* ---------- routing + nav colour ---------- */
+const show=v=>{$('#v-home').hidden=v!=='home';$('#v-lab').hidden=v!=='lab';$('#r2home').classList.toggle('on',v==='home');$('#r2lab').classList.toggle('on',v==='lab');$('#navlab').classList.toggle('on',v==='lab');scrollTo({top:0});setNav();heroScan()};
+const go=t=>{if(t==='lab'){if(location.hash!=='#lab')location.hash='lab';else show('lab');return}
+ if($('#v-home').hidden){history.replaceState(null,'',location.pathname);show('home')}
+ const el=t==='home'?$('#top'):document.getElementById(t);el&&el.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
+addEventListener('hashchange',()=>show(location.hash==='#lab'?'lab':'home'));
+let ctx='general';
+const setNav=()=>{const secs=$$('main:not([hidden]) [data-nav]');let s0=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<90)s0=s}
+ const c=s0?.dataset.nav;const nav=$('#nav');nav.style.setProperty('--navbg',c);nav.style.color=['#1b1b1c','#45438a'].includes(c)?'#fff6ee':'#262628';
+ const nc=s0?.dataset.ctx||'general';if(nc!==ctx){ctx=nc;if(nc!=='work')curProj=null;updateTease()}};
+addEventListener('scroll',setNav,{passive:true});
+
+/* ---------- clock (Prague) ---------- */
+const clock=()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());const h=+f.slice(0,2);
+ const m=h<7?"I'm asleep. You'll hear back this morning.":h<9?"First coffee, inbox open.":h<12?"Deep in a project. I check mail at noon.":h<14?"Lunch. Back in a bit.":h<19?"Pushing pixels and pull requests.":h<23?"Off the clock. I'll reply tomorrow morning.":"I'm asleep. You'll hear back in the morning.";
+ $('#clock').textContent=`It's ${f} in Prague. ${m}`};
+clock();setInterval(clock,30000);
+
+/* ---------- Ask: answers ---------- */
+const FACTS=`Nando Rossi: independent design engineer based in Prague, 20+ years in design, 15 of them independent and remote-first. Design is his core; he works inside client teams, in Figma and in code, with an AI-powered workflow: design systems in code, components, pull requests engineers can merge. Plans more open-source contributions.
+Offers: (1) Design engineering for AI startups and mid-size product teams. (2) Product design for apps across phone, web and TV, accessible by default. (3) Brand systems delivered as a coded website, for events and brands. Also mentoring on ADPList, workshops, talks.
+Work: Freelance Unlocked (Berlin freelancer conference; Nando designed the entire rebrand and the 2026 and 2027 conferences; brand guide delivered as a website: open padlock logo, coral and navy palette, DM Sans, signage, social posts, stage, a page on working with AI). TestFlight (from 2011, at 23 Divide / Burstly; led product design; blueprint brand and mascot TestFlight Guy with illustrator Vanja Mrgan, first icon concept by Neven Mrgan; beta testing used to need many manual steps per tester; acquired by Apple). Berlin Philharmonic Digital Concert Hall (via his former studio Ox; rebuilt the Apple TV app from scratch with Apple and the Smart TV team, won App of the Year in Japan; then a platform-agnostic design system for all platforms; helped build an in-house design and dev team). Disney SpellStruck (with Artist Arcade and David Bettner, co-creator of Words With Friends; Apple Arcade; phone, tablet, TV; touch, keyboard, gamepad; localized; modular for ongoing content; topped charts, featured at WWDC and Disney's 100th anniversary campaign).
+Other clients: Lego, Nissan, Walgreens, Mattel, Discovery, Beam Suntory, Evenly, Klang Games.
+Lab (open source side projects): BouncyGen (tune button spring animations, export CSS/Tailwind/Framer/React Spring, MIT). OCP (CLI that keeps a coding agent setup in one source and syncs it across machines, AGPL). Warp & Shear (text warping tool, exports SVG/PNG).
+Unknown: rates, exact availability. For those, point to the contact form.`;
+const A={
+"What do you do for AI startups?":["I join your team as a design engineer. I design the product and the system, then build components and open pull requests in your repo with your engineers. AI handles the busywork, so we ship sooner.","services"],
+"Can you work in our GitHub?":["Yes, that's the point. I work in your repo, follow your conventions and open PRs your engineers can review and merge. I build my own open-source tools too, like OCP and BouncyGen.","labteaser"],
+"Show me brand work":["Freelance Unlocked is my latest. I did the whole rebrand, then designed the 2026 and 2027 conferences with it. The brand guide is a live website.","fu"],
+"Where are you based?":["Prague. I've worked remote-first for 15 years, with teams in many time zones.","contact"],
+"What's your rate?":["It depends on scope and how long we work together. Tell me about the project and I'll send a clear proposal within a day.","contact"],
+"Are you available?":["I'm taking on new projects for early 2027. Tell me your timeline and I'll tell you honestly if I can make it work.","contact"],
+"What did you make for Freelance Unlocked?":["Everything brand: a new identity from the logo up, then the 2026 and 2027 conferences, from signage and social to the stage. The guidelines live on a website the team uses every day.","fu"],
+"Why a website instead of a brand PDF?":["PDFs go stale the day you send them. A website stays current, the team copies colours and assets straight from it, and I can update it in minutes. I built it with AI.","fu"],
+"Can you do this for my event?":["I'd love to. Events are great briefs: a clear date, lots of touchpoints and a crowd to delight. Tell me about yours.","contact"],
+"How did TestFlight start?":["As a fix for our own problem. In 2011 getting a test build to each tester took many manual steps. Our founder Ben Satterfield wanted it to be simple, and we built TestFlight to do exactly that.","tf"],
+"Who drew TestFlight Guy?":["Vanja Mrgan, a brilliant illustrator. I directed the world around him, the old-timey pilot scattering app icons on a blueprint. Neven Mrgan made the first icon concept.","tf"],
+"How would you do it today?":["I'd prototype the invite flow in real code in week one and put it in front of developers right away. The brand would still be weird and friendly.","tf"],
+"What did you do for the Philharmonic?":["With my studio Ox, I led the redesign of the Digital Concert Hall, starting with a brand-new Apple TV app, then a design system so every platform felt like one product.","dch"],
+"Why start with the TV app?":["The tvOS App Store launch gave us a clean slate. We built it from the ground up with Apple, it won App of the Year in Japan, and it became the model for every other platform.","dch"],
+"What was the design system for?":["Each platform had been rebuilt separately, with different flows. One platform-agnostic system made new apps faster and gave designers and developers a shared language.","dch"],
+"What made SpellStruck hard?":["Everything had to work on phone, tablet and TV, with touch, keyboard and gamepad, in many languages, while feeling like Disney. And Apple Arcade has high standards.","ss"],
+"How did you handle gamepads and TV?":["I designed every screen for focus states first, so the same UI worked with a finger, a keyboard or a controller from the couch.","ss"],
+"Who did you work with?":["Artist Arcade and David Bettner, co-creator of Words With Friends, in direct partnership with Disney and with support from Apple Arcade.","ss"],
+"Why build your own tools?":["It's how I learn new tech for real. Each tool starts as an itch in my own workflow and ends up open source.","lab"],
+"Is it all open source?":["Yes. BouncyGen is MIT and OCP is AGPL, both on my GitHub.","lab"],
+"Can you build tools for my team?":["Yes. Internal tools are design problems too. I can design and build small ones with your engineers.","contact"]};
+const CTX={hero:["What do you do for AI startups?","Can you work in our GitHub?","Show me brand work"],general:["What do you do for AI startups?","Can you work in our GitHub?","Show me brand work","Where are you based?"],lab:["Why build your own tools?","Is it all open source?","Can you build tools for my team?"],contact:["What's your rate?","Are you available?","Where are you based?"],work:["Show me brand work","What do you do for AI startups?","Can you work in our GitHub?"]};
+const GO={fu:'Open Freelance Unlocked',tf:'Open TestFlight',dch:'Open the Philharmonic',ss:'Open SpellStruck',lab:'Walk into the lab',labteaser:'See the lab',services:'See how I work',contact:'Start a project'};
+let sample=null,live=true;
+(async()=>{try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}})();
+const openProject=k=>{go('work');const opt=$('.seg .on').dataset.opt;if(opt==='A')openA(k);else if(opt==='C'){const r=$(`#optC .row[data-k="${k}"]`);if(!r.classList.contains('open'))r.querySelector('.rowbtn').click()}else $(`#optB .card[data-k="${k}"]`).scrollIntoView({behavior:'smooth'})};
+
+/* ---------- bubble component ---------- */
+function Bubble(root,opts){
+ root.innerHTML=`${opts.header||''}<form class="bq"><input placeholder="Ask me anything" aria-label="Ask Nando anything" autocomplete="off"><button class="send" type="submit">Ask</button></form><div class="ansWrap" hidden><div class="ans" aria-live="polite"></div></div><div class="more"><div><div class="chips"></div></div></div>`;
+ const form=root.querySelector('form'),input=root.querySelector('input'),ansW=root.querySelector('.ansWrap'),ans=root.querySelector('.ans'),chips=root.querySelector('.chips');let ctl=null;
+ const setChips=list=>{chips.innerHTML=list.map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('')};
+ setChips(opts.chips());
+ const reset=()=>{ansW.hidden=true;form.hidden=false;root.classList.add('open');setChips(opts.chips());input.focus()};
+ const showAns=(text,key)=>{ans.innerHTML='<span class="who">nando says</span>';const s=document.createElement('span');s.textContent=text;ans.appendChild(s);const f=document.createElement('div');f.className='afoot';
+  if(key&&GO[key]&&!(P[key]&&key===curProj)){const n=document.createElement('button');n.className='next';n.textContent=GO[key]+' →';n.onclick=()=>{P[key]?openProject(key):go(key==='lab'?'lab':key)};f.appendChild(n)}
+  const a=document.createElement('button');a.textContent='Ask something else';a.onclick=reset;f.appendChild(a);ans.appendChild(f)};
+ const ask=async q=>{q=q.trim();if(!q)return;form.hidden=true;ansW.hidden=false;root.classList.remove('open');ans.innerHTML='<span class="who">nando is thinking</span><span class="dots"><span></span><span></span><span></span></span>';
+  if(A[q]){setTimeout(()=>showAns(...A[q]),reduce?0:500);return}
+  if(!sample||!live){showAns("I can only answer the suggested questions in this preview. Pick one, or write to me in the form below.","contact");return}
+  ctl?.abort();ctl=new AbortController();
+  const prompt=`You are the cartoon version of Nando Rossi on his portfolio site, answering a visitor in a small speech bubble. Answer in first person as Nando: warm, plain, confident, at most 55 words, no lists, no emoji. Use ONLY these facts; if the answer isn't in them, say you'd rather answer that one directly and invite them to the contact form. Never invent clients, numbers, prices or dates.${opts.focus()?`\nThe visitor is currently looking at: ${opts.focus()}.`:''}
+After the answer, on its own last line, write GO: followed by exactly one of fu, tf, dch, ss, lab, services, contact, none.
+
+FACTS:
+${FACTS}
+
+VISITOR QUESTION: ${q}`;
+  try{const {text}=await sample(prompt,{modelTier:'quick',signal:ctl.signal,cache:false,onText:({text})=>{const t=text.replace(/\n?GO:.*$/s,'').trim();if(t){ans.innerHTML='<span class="who">nando says</span>';const s=document.createElement('span');s.textContent=t;ans.appendChild(s)}}});
+   const m=text.match(/GO:\s*(\w+)/);showAns(text.replace(/\n?GO:.*$/s,'').trim(),m&&m[1]!=='none'?m[1]:null)}
+  catch(e){if(e?.code==='aborted')return;if(e?.code==='not_granted')live=false;showAns(e?.code==='rate_limited'?"Lots of questions at once! Give me a moment, or pick a suggested one.":"I couldn't answer that just now. Pick a suggested question, or write to me below.","contact")}};
+ input.addEventListener('focus',()=>{setChips(opts.chips());root.classList.add('open')});
+ root.addEventListener('focusout',()=>setTimeout(()=>{if(!root.contains(document.activeElement))root.classList.remove('open')},150));
+ chips.addEventListener('mousedown',e=>e.preventDefault());
+ chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)ask(c.textContent)});
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value;input.value='';ask(q)});
+ return {ask,setChips,reset,root};
+}
+const hero=Bubble($('#heroBub'),{chips:()=>CTX.hero,focus:()=>null});
+
+/* ---------- dock ---------- */
+let curProj=null,dockOn=true;
+const dock=$('#dock'),tease=$('#tease'),dockBubEl=$('#dockBub');
+const dockChips=()=>curProj?P[curProj].qs:(CTX[ctx]||CTX.general);
+const dockB=Bubble(dockBubEl,{chips:dockChips,focus:()=>curProj?P[curProj].name:null,header:'<div class="ctx"><span id="dctx">Ask me anything</span><button class="x" type="button" aria-label="Close">×</button></div>'});
+const teaseText=()=>curProj?`Ask me about ${P[curProj].name}`:ctx==='lab'?'I built these. Ask me how.':ctx==='contact'?'Questions before you write?':'Ask me anything';
+const updateTease=()=>{tease.textContent=teaseText();$('#dctx').textContent=curProj?`About ${P[curProj].name}`:'Ask me anything';if(!dockBubEl.hidden)dockB.setChips(dockChips());tease.classList.remove('pop');void tease.offsetWidth;tease.classList.add('pop')};
+const setProject=(k,quiet)=>{if(curProj===k)return;curProj=k;updateTease();if(!quiet){$('#avatar').classList.remove('wiggle');void dock.offsetWidth;$('#avatar').classList.add('wiggle')}};
+const openDock=()=>{tease.hidden=true;dockBubEl.hidden=false;dockB.reset()};
+const closeDock=()=>{dockBubEl.hidden=true;tease.hidden=false};
+tease.addEventListener('click',openDock);$('#avatar').addEventListener('click',()=>dockBubEl.hidden?openDock():closeDock());
+dockBubEl.querySelector('.x').addEventListener('click',closeDock);
+let heroVisible=true;
+const dockCheck=()=>{const show=dockOn&&(!$('#v-lab').hidden||!heroVisible);setDock(show);if(!show)closeDock()};
+let dockShown=false,leaveT;function setDock(show){if(show===dockShown)return;dockShown=show;clearTimeout(leaveT);if(show){dock.classList.remove('leaving','fast');dock.classList.add('show')}else{const t=$('#top'),hr=t&&t.offsetParent!==null?t.getBoundingClientRect():null,dr=$('#avatar').getBoundingClientRect();
+ // if the hero is already on screen behind the dock (e.g. jumped to top), vanish instantly instead of animating over the hero face
+ if(reduce){dock.classList.remove('show','leaving','fast');return}
+ const fast=!!(hr&&hr.bottom>dr.top-40);dock.classList.toggle('fast',fast);dock.classList.add('leaving');
+ leaveT=setTimeout(()=>dock.classList.remove('show','leaving','fast'),fast?300:640)}}
+// hero counts as "visible" until it's 300px above the viewport, so the exit finishes before the hero face scrolls in
+// hero head sinks below the hero's bottom edge as you scroll away, and peeks back up as you scroll back
+const peekMQ=matchMedia('(max-width:760px)');
+function heroPeek(){const fw=document.querySelector('.stage .facewrap'),top=$('#top');if(!fw||!top)return;
+ if(reduce||peekMQ.matches||top.offsetParent===null){fw.style.translate='';fw.classList.remove('peeking');return}
+ const bottomDoc=top.getBoundingClientRect().bottom+scrollY,start=Math.max(1,bottomDoc-innerHeight*.75),p=Math.min(1,Math.max(0,scrollY/start));
+ fw.style.translate=`0 ${(p*(fw.offsetHeight+10)).toFixed(1)}px`;fw.classList.toggle('peeking',p>.06)}
+var heroRaf=0;function heroScan(){heroRaf=0;heroPeek();const top=$('#top');heroVisible=!!top&&top.offsetParent!==null&&top.getBoundingClientRect().bottom>-300;dockCheck()}
+const heroQueue=()=>{if(!heroRaf)heroRaf=requestAnimationFrame(heroScan)};
+addEventListener('scroll',heroQueue,{passive:true});addEventListener('resize',heroQueue);heroScan();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-askabout]');if(!b)return;const k=b.dataset.askabout;curProj=null;setProject(k,true);
+ if(dockOn){openDock();dockB.ask(P[k].qs[0])}else{go('home');hero.ask(P[k].qs[0])}});
+$('#r2dock').addEventListener('click',()=>{dockOn=!dockOn;$('#r2dock').classList.toggle('on',dockOn);dockCheck()});
+
+/* ---------- contact + notes ---------- */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const n=$('#c-name').value.trim().split(' ')[0]||'there';$('#cform').innerHTML=`<div class="sent"><div><h3>Thanks, ${esc(n)}!</h3><p>This is a mockup, so nothing was sent. On the real site this lands in my inbox and you get a reply within a day.</p></div></div>`});
+$('#r2notes').addEventListener('click',()=>{const n=$('#notes');n.hidden=!n.hidden;$('#r2notes').classList.toggle('on',!n.hidden)});
+
+show(location.hash==='#lab'?'lab':'home');
+}
+</script>
