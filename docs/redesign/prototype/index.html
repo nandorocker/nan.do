@@ -269,7 +269,7 @@ a{color:inherit}
 @keyframes wig{25%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
 .tease{background:var(--cream);border:2px solid var(--ink);border-radius:20px 20px 6px 20px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font:700 15px "Work Sans";cursor:pointer;color:var(--ink);margin-bottom:22px;max-width:240px;text-align:left}
 .tease{opacity:0;transform:translateX(12px) scale(.9);transform-origin:100% 100%;pointer-events:none;transition:opacity .18s .15s,transform .25s .15s}
-.dock:has(.avatar:hover) .tease,.dock:has(.avatar:focus-visible) .tease,.dock .tease:hover,.dock .tease:focus-visible{opacity:1;transform:none;pointer-events:auto;transition:opacity .18s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.dock.show:not(.leaving) .tease.peek,.dock:has(.avatar:hover) .tease,.dock:has(.avatar:focus-visible) .tease,.dock .tease:hover,.dock .tease:focus-visible{opacity:1;transform:none;pointer-events:auto;transition:opacity .18s,transform .3s cubic-bezier(.34,1.56,.64,1)}
 .tease.pop{animation:pop .4s}
 @keyframes pop{40%{transform:scale(1.08)}}
 .dock .bub{width:min(360px,calc(100vw - 140px));margin-bottom:22px;border-radius:24px 24px 6px 24px;position:relative}
@@ -610,15 +610,17 @@ const dock=$('#dock'),tease=$('#tease'),dockBubEl=$('#dockBub');
 const dockChips=()=>curProj?P[curProj].qs:(CTX[ctx]||CTX.general);
 const dockB=Bubble(dockBubEl,{chips:dockChips,focus:()=>curProj?P[curProj].name:null,header:'<div class="ctx"><span id="dctx">Ask me anything</span><button class="x" type="button" aria-label="Close">×</button></div>'});
 const teaseText=()=>curProj?`Ask me about ${P[curProj].name}`:ctx==='lab'?'I built these. Ask me how.':ctx==='contact'?'Questions before you write?':'Ask me anything';
-const updateTease=()=>{tease.textContent=teaseText();$('#dctx').textContent=curProj?`About ${P[curProj].name}`:'Ask me anything';if(!dockBubEl.hidden)dockB.setChips(dockChips());tease.classList.remove('pop');void tease.offsetWidth;tease.classList.add('pop')};
+const updateTease=()=>{tease.textContent=teaseText();$('#dctx').textContent=curProj?`About ${P[curProj].name}`:'Ask me anything';if(!dockBubEl.hidden)dockB.setChips(dockChips());peekTease()};
+// the tease bubble appears on its own only when there's something new to ask about, then hides until hover
+let peekT,peekDelay;function peekTease(delay=0){clearTimeout(peekT);clearTimeout(peekDelay);peekDelay=setTimeout(()=>{if(!dock.classList.contains('show')||dock.classList.contains('leaving')||!dockBubEl.hidden)return;tease.classList.add('peek');peekT=setTimeout(()=>tease.classList.remove('peek'),3200)},delay)}
 const setProject=(k,quiet)=>{if(curProj===k)return;curProj=k;updateTease();if(!quiet){$('#avatar').classList.remove('wiggle');void dock.offsetWidth;$('#avatar').classList.add('wiggle')}};
-const openDock=()=>{tease.hidden=true;dockBubEl.hidden=false;dockB.reset()};
+const openDock=()=>{clearTimeout(peekT);tease.classList.remove('peek');tease.hidden=true;dockBubEl.hidden=false;dockB.reset()};
 const closeDock=()=>{dockBubEl.hidden=true;tease.hidden=false};
 tease.addEventListener('click',openDock);$('#avatar').addEventListener('click',()=>dockBubEl.hidden?openDock():closeDock());
 dockBubEl.querySelector('.x').addEventListener('click',closeDock);
 let heroVisible=true;
 const dockCheck=()=>{const show=dockOn&&(!$('#v-lab').hidden||!heroVisible);setDock(show);if(!show)closeDock()};
-let dockShown=false,leaveT;function setDock(show){if(show===dockShown)return;dockShown=show;clearTimeout(leaveT);if(show){dock.classList.remove('leaving','fast');dock.classList.add('show')}else{const t=$('#top'),hr=t&&t.offsetParent!==null?t.getBoundingClientRect():null,dr=$('#avatar').getBoundingClientRect();
+let dockShown=false,leaveT;function setDock(show){if(show===dockShown)return;dockShown=show;clearTimeout(leaveT);if(show){dock.classList.remove('leaving','fast');dock.classList.add('show');peekTease(reduce?0:1000)}else{const t=$('#top'),hr=t&&t.offsetParent!==null?t.getBoundingClientRect():null,dr=$('#avatar').getBoundingClientRect();
  // if the hero is already on screen behind the dock (e.g. jumped to top), vanish instantly instead of animating over the hero face
  if(reduce){dock.classList.remove('show','leaving','fast');return}
  const fast=!!(hr&&hr.bottom>dr.top-40);dock.classList.toggle('fast',fast);dock.classList.add('leaving');

@@ -29,7 +29,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done. Update the boxes a
 
 **Floating head (dock).** Bottom-right circle avatar, hair sticks out over the top, circle ends at the last shirt button. Hand-off rule: the dock appears the moment the hero head is completely off screen, and leaves the moment any of it comes back (on phones: when the hero is off screen). Always shown on non-home pages.
 - Enter: circle pops up from the bottom, then the head jumps out of it with a bounce.
-- The "Ask me …" tease bubble is hidden until you hover the head (or focus it with the keyboard); it stays while you move onto it, so it can be clicked.
+- The "Ask me …" tease bubble is hidden by default. It fades in on its own for ~3s only when there's something new to ask about: right after the head lands, and whenever the context changes (new section, or a new project card in view). Otherwise it only shows on hover/keyboard focus, and stays while you move onto it. Clicking/tapping the head opens the Ask box directly.
 - Exit: head hops and drops, circle shrinks down (0.64s). If the hero is already on screen behind it, use the fast exit (0.3s, no hop).
 - The tease text is contextual (project in view, lab, contact). Clicking opens the Ask bubble in the dock.
 
