@@ -238,8 +238,9 @@ a{color:inherit}
 @keyframes ringOut{from{transform:none}to{transform:translateY(60%) scale(.2);opacity:0}}
 @keyframes teaseOut{to{opacity:0;transform:translateX(16px) scale(.85)}}
 @keyframes teaseIn{from{opacity:0;transform:translateX(16px) scale(.85)}to{opacity:1;transform:none}}
-.avatar{width:132px;flex:none;background:none;border:0;padding:0;cursor:pointer;transition:transform .2s}
-.avatar:hover{transform:translateY(-3px) rotate(-3deg)}
+.avatar{width:132px;flex:none;background:none;border:0;padding:0;cursor:pointer}
+.av-head{translate:0 0;transition:translate .25s cubic-bezier(.34,1.56,.64,1)}
+.avatar:hover .av-head,.avatar:focus-visible .av-head{translate:0 -26px}
 .avatar.wiggle{animation:wig .6s}
 @keyframes wig{25%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
 .tease{background:var(--cream);border:2px solid var(--ink);border-radius:20px 20px 6px 20px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font:700 15px "Work Sans";cursor:pointer;color:var(--ink);margin-bottom:22px;max-width:240px;text-align:left}
