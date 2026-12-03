@@ -612,7 +612,7 @@ const dockB=Bubble(dockBubEl,{chips:dockChips,focus:()=>curProj?P[curProj].name:
 const teaseText=()=>curProj?`Ask me about ${P[curProj].name}`:ctx==='lab'?'I built these. Ask me how.':ctx==='contact'?'Questions before you write?':'Ask me anything';
 const updateTease=()=>{tease.textContent=teaseText();$('#dctx').textContent=curProj?`About ${P[curProj].name}`:'Ask me anything';if(!dockBubEl.hidden)dockB.setChips(dockChips());peekTease()};
 // the tease bubble appears on its own only when there's something new to ask about, then hides until hover
-let peekT,peekDelay;function peekTease(delay=0){clearTimeout(peekT);clearTimeout(peekDelay);peekDelay=setTimeout(()=>{if(!dock.classList.contains('show')||dock.classList.contains('leaving')||!dockBubEl.hidden)return;tease.classList.add('peek');peekT=setTimeout(()=>tease.classList.remove('peek'),3200)},delay)}
+let peekT,peekDelay;function peekTease(delay=0){clearTimeout(peekT);clearTimeout(peekDelay);peekDelay=setTimeout(()=>{if(!dock.classList.contains('show')||dock.classList.contains('leaving')||!dockBubEl.hidden)return;tease.classList.add('peek');peekT=setTimeout(()=>tease.classList.remove('peek'),1600)},delay)}
 const setProject=(k,quiet)=>{if(curProj===k)return;curProj=k;updateTease();if(!quiet){$('#avatar').classList.remove('wiggle');void dock.offsetWidth;$('#avatar').classList.add('wiggle')}};
 const openDock=()=>{clearTimeout(peekT);tease.classList.remove('peek');tease.hidden=true;dockBubEl.hidden=false;dockB.reset()};
 const closeDock=()=>{dockBubEl.hidden=true;tease.hidden=false};
