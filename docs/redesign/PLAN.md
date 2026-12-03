@@ -22,7 +22,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done. Update the boxes a
 - Cartoon head on the right, mirrored to look left, bleeds to the right screen edge, cut at the collar, no gradient.
 - Entrance: text fades up → head rotates up from fully off-screen in one smooth motion (1.1s, delay .35s) → Ask bubble pops in (1.1s).
 - Scroll-linked: nothing moves until you're halfway through the hero; then he sinks into the hero's bottom edge at 0.4× your scroll speed (`SINK_START=.5`, `SINK_RATE=.4`), so mostly he scrolls away with the page. Scrolling up reverses it exactly. The bubble scales away once he starts sinking. Off on mobile and reduced motion.
-- No status pill and no clock anywhere (both cut as distracting/gimmicky). Availability is one clause in the Contact lead.
+- No status pill and no clock anywhere (both cut as distracting/gimmicky). Contact uses the old site's headline and paragraph verbatim.
 - Nav links (Work, Lab, Writing, Contact) are bigger/bolder than the name.
 
 **The face.** Vector only (never the PNG — it looks jagged). `docs/redesign/face/face-paths.txt` has three potrace path strings on separate lines: 1) line art (pupils + moustache removed), 2) white fill silhouette, 3) "The Nando" moustache. Line art + fill use `translate(0,1024) scale(.1,-.1)` in a 1024 box; the moustache uses `translate(440,625) scale(.1,-.1)`. Pupils are separate ellipses (cx 492/662, cy 462) that follow the cursor. Clicking the moustache cycles: The Nando, Handlebar, Walrus, Chevron, Pencil, Van Dyke, Full Beard, Clean shaven (SVG for each is in the prototype `HAIR` array), with a name tag that appears left of the face.
@@ -34,7 +34,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done. Update the boxes a
 
 **Selected work.** Option B — sticky card stack (cards scale/darken as the next one stacks over). Projects: Freelance Unlocked (featured, the entire rebrand + 2026 and 2027 conferences), TestFlight, Berlin Phil Digital Concert Hall, Disney SpellStruck. Old projects are framed as samples ("how I'd do it today"); case studies are ~1-minute reads. Options A (sticker peel) and C (index rows) from the prototype are dropped.
 
-**Sections, in order.** Hero → Services ("Design is the core…") → Selected work → From the lab (teaser that matches the Lab page) → Writing (with CTA) → Contact (headline, one lead line, social icons; form on the right).
+**Sections, in order.** Hero → Services ("Design is the core…") → Selected work → From the lab (teaser that matches the Lab page) → Writing (with CTA) → Contact (the old site's copy: "Let's Collaborate! Reach Out for a Quote or Project Discussion." + "I'm available for freelance design projects, consulting, workshops and giving talks. I also offer mentoring on ADPList.", then social icons; form on the right).
 
 **Nav.** A thin 1px ink line under the nav, inset to the page margins (like the old site), not full-bleed. It only shows while the page is scrolled to the very top, and fades out as soon as you scroll.
 **Footer.** Modelled on the old site's footer: it continues the contact band's colour (cherry), opens with a 1px ink rule, then four columns (Sections, Services, Legal, Elsewhere) with bold link lists, and the old centred legal line ("© Fernando Rossi. All rights reserved. Images and content from featured works…"). Contact also shows the social icon row (LinkedIn, Threads, Dribbble, GitHub, ADPList) using the existing icons in `public/assets/images/social-*`.
