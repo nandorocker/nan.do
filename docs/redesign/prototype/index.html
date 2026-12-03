@@ -34,7 +34,8 @@ a{color:inherit}
 .head2 .lead{margin:0}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);background:var(--navbg,var(--lav));transition:background .4s,color .4s;flex-wrap:wrap}
-.nav::after{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:0;border-bottom:1px solid currentColor;opacity:.9}
+.nav::after{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:0;border-bottom:1px solid currentColor;opacity:0;transition:opacity .25s}
+.nav.attop::after{opacity:.9}
 .nav b{font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
 .nav nav{display:flex;gap:clamp(18px,2.4vw,34px);font-weight:800;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.01em;flex-wrap:wrap}
 .nav nav a{text-decoration:none;cursor:pointer}
@@ -526,7 +527,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 addEventListener('hashchange',()=>show(location.hash==='#lab'?'lab':'home'));
 let ctx='general';
 const setNav=()=>{const secs=$$('main:not([hidden]) [data-nav]');let s0=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<90)s0=s}
- const c=s0?.dataset.nav;const nav=$('#nav');nav.style.setProperty('--navbg',c);nav.style.color=['#1b1b1c','#45438a'].includes(c)?'#fff6ee':'#262628';
+ const c=s0?.dataset.nav;const nav=$('#nav');nav.classList.toggle('attop',scrollY<8);nav.style.setProperty('--navbg',c);nav.style.color=['#1b1b1c','#45438a'].includes(c)?'#fff6ee':'#262628';
  const nc=s0?.dataset.ctx||'general';if(nc!==ctx){ctx=nc;if(nc!=='work')curProj=null;updateTease()}};
 addEventListener('scroll',setNav,{passive:true});
 

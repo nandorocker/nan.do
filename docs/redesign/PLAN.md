@@ -36,7 +36,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done. Update the boxes a
 
 **Sections, in order.** Hero → Services ("Design is the core…") → Selected work → From the lab (teaser that matches the Lab page) → Writing (with CTA) → Contact (real form, status pill, live Prague clock).
 
-**Nav.** A thin 1px ink line under the nav, inset to the page margins (like the old site), not full-bleed.
+**Nav.** A thin 1px ink line under the nav, inset to the page margins (like the old site), not full-bleed. It only shows while the page is scrolled to the very top, and fades out as soon as you scroll.
 **Footer.** Modelled on the old site's footer: it continues the contact band's colour (cherry), opens with a 1px ink rule, then four columns (Sections, Services, Legal, Elsewhere) with bold link lists, and the old centred legal line ("© Fernando Rossi. All rights reserved. Images and content from featured works…"). Contact also shows the social icon row (LinkedIn, Threads, Dribbble, GitHub, ADPList) using the existing icons in `public/assets/images/social-*`.
 
 **Lab.** bounce.nan.do (BouncyGen), ocp.nan.do (OCP), warp.nan.do (Warp & Shear), FU brand system https://fun-branding-system.pages.dev/ — hung as a salon wall.
