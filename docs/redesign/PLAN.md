@@ -21,13 +21,13 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done. Update the boxes a
 - CTAs: Start a project → contact; See the work → work.
 - Cartoon head on the right, mirrored to look left, bleeds to the right screen edge, cut at the collar, no gradient.
 - Entrance: text fades up → head rotates up from fully off-screen in one smooth motion (1.1s, delay .35s) → Ask bubble pops in (1.1s).
-- Scroll-linked: the head sinks below the hero's bottom edge as you scroll down and peeks back up as you scroll up (progress = scrollY / (heroBottom − 0.75·vh)). Bubble scales away while he's sinking. Off on mobile and reduced motion.
+- Scroll-linked: nothing moves until you're halfway through the hero; then he sinks into the hero's bottom edge at 0.4× your scroll speed (`SINK_START=.5`, `SINK_RATE=.4`), so mostly he scrolls away with the page. Scrolling up reverses it exactly. The bubble scales away once he starts sinking. Off on mobile and reduced motion.
 - "Taking on new projects" status pill is NOT in the hero; it lives in Contact, above the Prague clock.
 - Nav links (Work, Lab, Writing, Contact) are bigger/bolder than the name.
 
 **The face.** Vector only (never the PNG — it looks jagged). `docs/redesign/face/face-paths.txt` has three potrace path strings on separate lines: 1) line art (pupils + moustache removed), 2) white fill silhouette, 3) "The Nando" moustache. Line art + fill use `translate(0,1024) scale(.1,-.1)` in a 1024 box; the moustache uses `translate(440,625) scale(.1,-.1)`. Pupils are separate ellipses (cx 492/662, cy 462) that follow the cursor. Clicking the moustache cycles: The Nando, Handlebar, Walrus, Chevron, Pencil, Van Dyke, Full Beard, Clean shaven (SVG for each is in the prototype `HAIR` array), with a name tag that appears left of the face.
 
-**Floating head (dock).** Bottom-right circle avatar, hair sticks out over the top, circle ends at the last shirt button. Shown whenever the hero is out of view (hero counts as visible until its bottom is 300px above the viewport) and always on the Lab page.
+**Floating head (dock).** Bottom-right circle avatar, hair sticks out over the top, circle ends at the last shirt button. Hand-off rule: the dock appears the moment the hero head is completely off screen, and leaves the moment any of it comes back (on phones: when the hero is off screen). Always shown on non-home pages.
 - Enter: circle pops up from the bottom, then the head jumps out of it with a bounce, then the "Ask me …" tease pops in.
 - Exit: tease fades, head hops and drops, circle shrinks down (0.64s). If the hero is already on screen behind it, use the fast exit (0.3s, no hop).
 - The tease text is contextual (project in view, lab, contact). Clicking opens the Ask bubble in the dock.

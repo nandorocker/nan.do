@@ -582,14 +582,21 @@ let dockShown=false,leaveT;function setDock(show){if(show===dockShown)return;doc
  if(reduce){dock.classList.remove('show','leaving','fast');return}
  const fast=!!(hr&&hr.bottom>dr.top-40);dock.classList.toggle('fast',fast);dock.classList.add('leaving');
  leaveT=setTimeout(()=>dock.classList.remove('show','leaving','fast'),fast?300:640)}}
-// hero counts as "visible" until it's 300px above the viewport, so the exit finishes before the hero face scrolls in
-// hero head sinks below the hero's bottom edge as you scroll away, and peeks back up as you scroll back
+// Hero head: once you're SINK_START of the way through the hero, he sinks into its bottom edge
+// at SINK_RATE of your scroll speed (so mostly he scrolls away with the page, settling a little lower).
+// Scrolling back up reverses it exactly. The moment he's out of sight, the floating head takes over.
+const SINK_START=.5,SINK_RATE=.4;
 const peekMQ=matchMedia('(max-width:760px)');
 function heroPeek(){const fw=document.querySelector('.stage .facewrap'),top=$('#top');if(!fw||!top)return;
  if(reduce||peekMQ.matches||top.offsetParent===null){fw.style.translate='';fw.classList.remove('peeking');return}
- const bottomDoc=top.getBoundingClientRect().bottom+scrollY,start=Math.max(1,bottomDoc-innerHeight*.75),p=Math.min(1,Math.max(0,scrollY/start));
- fw.style.translate=`0 ${(p*(fw.offsetHeight+10)).toFixed(1)}px`;fw.classList.toggle('peeking',p>.06)}
-var heroRaf=0;function heroScan(){heroRaf=0;heroPeek();const top=$('#top');heroVisible=!!top&&top.offsetParent!==null&&top.getBoundingClientRect().bottom>-300;dockCheck()}
+ const sink=Math.max(0,(scrollY-top.offsetHeight*SINK_START)*SINK_RATE);
+ fw.style.translate=sink?`0 ${sink.toFixed(1)}px`:'';fw.classList.toggle('peeking',sink>12)}
+// true while any of the hero head (or, on phones, the hero itself) is on screen
+function heroHeadOnScreen(){const top=$('#top');if(!top||top.offsetParent===null)return false;
+ const hb=top.getBoundingClientRect().bottom;if(peekMQ.matches)return hb>0;
+ const svg=document.querySelector('.stage .facewrap svg');const ft=svg?svg.getBoundingClientRect().top:hb;
+ return hb-Math.max(ft,0)>6}
+var heroRaf=0;function heroScan(){heroRaf=0;heroPeek();heroVisible=heroHeadOnScreen();dockCheck()}
 const heroQueue=()=>{if(!heroRaf)heroRaf=requestAnimationFrame(heroScan)};
 addEventListener('scroll',heroQueue,{passive:true});addEventListener('resize',heroQueue);heroScan();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-askabout]');if(!b)return;const k=b.dataset.askabout;curProj=null;setProject(k,true);
